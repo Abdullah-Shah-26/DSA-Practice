@@ -27,8 +27,9 @@ static const auto fastio = []() {
   return 0;
 }();
 
-#define rv(a) \
-  for (auto& x : (a)) cin >> x
+#define rv(a)         \
+  for (auto &x : (a)) \
+  cin >> x
 #define all(x) begin(x), end(x)
 #define rall(x) rbegin(x), rend(x)
 #define pb push_back
@@ -58,12 +59,12 @@ void precompute() {
 }
 
 class SegTree {
- public:
+public:
   int n;
   vll sum;
   vi mx;
 
-  SegTree(vll& a) {
+  SegTree(vll &a) {
     this->n = (int)a.size();
     sum.resize(4 * n);
     mx.resize(4 * n);
@@ -71,7 +72,7 @@ class SegTree {
     build(1, 0, n - 1, a);
   }
 
-  void build(int i, int l, int r, vll& a) {
+  void build(int i, int l, int r, vll &a) {
     if (l == r) {
       mx[i] = sum[i] = a[l];
       return;
@@ -87,11 +88,13 @@ class SegTree {
   }
 
   void update(int i, int l, int r, int ql, int qr) {
-    if (r < ql || l > qr) return;
+    if (r < ql || l > qr)
+      return;
 
     // If max value of a segment or node <= 2
     // Then even if replace it with divisors cnt it remains same
-    if (mx[i] <= 2) return;
+    if (mx[i] <= 2)
+      return;
 
     // Leaf node
     // a[i] = mx = sum
@@ -112,9 +115,11 @@ class SegTree {
   }
 
   ll query(int i, int l, int r, int ql, int qr) {
-    if (r < ql || l > qr) return 0;
+    if (r < ql || l > qr)
+      return 0;
 
-    if (l >= ql && r <= qr) return sum[i];
+    if (l >= ql && r <= qr)
+      return sum[i];
 
     int mid = (l + r) >> 1;
 
@@ -125,13 +130,15 @@ class SegTree {
   }
 
   void update(int l, int r) {
-    if (l > r) return;
+    if (l > r)
+      return;
 
     return update(1, 0, n - 1, l, r);
   }
 
   ll query(int l, int r) {
-    if (l > r) return 0;
+    if (l > r)
+      return 0;
 
     return query(1, 0, n - 1, l, r);
   }
